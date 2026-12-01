@@ -8,36 +8,41 @@ import {ToastViewport} from '@astryxdesign/core/Toast';
 import {themes, defaultThemeSlug} from './astryx-themes.js';
 import {App} from './App';
 
-// Stone + slate-blue accent + Manrope / Inter.
+// Dark, Material 3 / AI Studio flavour: near-black surfaces, tonal blue primary, Google Sans Flex.
 // typography replaces the base config wholesale, so Stone's scale, code font and heading weights are restated.
 const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const portfolioTheme = defineTheme({
   name: 'portfolio',
   extends: themes[defaultThemeSlug],
   typography: {
-    scale: {base: 14, ratio: 1.25},
-    body: {family: 'Inter', fallbacks: sans},
-    heading: {family: 'Manrope', fallbacks: `"Inter", ${sans}`, weights: {3: 'bold', 4: 'bold'}},
+    scale: {base: 15, ratio: 1.25},
+    body: {family: 'Google Sans Flex', fallbacks: `"Inter", ${sans}`},
+    heading: {family: 'Google Sans Flex', fallbacks: `"Inter", ${sans}`, weights: {3: 'medium', 4: 'medium'}},
     code: {family: 'JetBrains Mono', fallbacks: '"SF Mono", Monaco, Consolas, monospace'},
   },
   tokens: {
-    '--color-accent': ['#3B5B8C', '#8AAEE0'],
-    '--color-accent-muted': ['#3B5B8C24', '#8AAEE033'],
-    '--color-text-accent': ['#3B5B8C', '#8AAEE0'],
-    '--color-icon-accent': ['#3B5B8C', '#8AAEE0'],
-    '--color-on-accent': ['#FFFFFF', '#14171C'],
-    // Light-only, blue-tinted whites.
-    '--color-background-body': '#EDF2F9',
-    '--color-background-surface': '#EDF2F9',
-    '--color-background-card': '#FFFFFF',
-    '--color-background-muted': '#E3EAF5',
-    '--color-border': '#CFD9E8',
+    '--color-accent': '#A8C7FA',
+    '--color-accent-muted': '#A8C7FA1F',
+    '--color-text-accent': '#A8C7FA',
+    '--color-icon-accent': '#A8C7FA',
+    '--color-on-accent': '#062E6F',
+    '--color-background-body': '#0E0F10',
+    '--color-background-surface': '#0E0F10',
+    '--color-background-card': '#1B1C1D',
+    '--color-background-muted': '#232426',
+    '--color-background-popover': '#232426',
+    '--color-border': '#2C2E30',
+    '--color-border-emphasized': '#444746',
+    '--color-text-primary': '#E3E3E3',
+    '--color-text-secondary': '#A9ACB0',
+    '--color-icon-primary': '#E3E3E3',
+    '--color-icon-secondary': '#A9ACB0',
   },
 });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Theme theme={portfolioTheme} mode="light">
+    <Theme theme={portfolioTheme} mode="dark">
       <ToastViewport position="bottomEnd">
         <App />
       </ToastViewport>
