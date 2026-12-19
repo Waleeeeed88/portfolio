@@ -1,0 +1,196 @@
+﻿html {
+  scroll-behavior: smooth;
+  font-family: 'Red Hat Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span,
+li,
+summary,
+strong {
+  font-family: 'Red Hat Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+body {
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 72px) 20px 64px;
+}
+
+.hero-name {
+  font-size: clamp(1.75rem, 3.5vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.section-heading {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.role-title {
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.org-logo {
+  height: 16px;
+  width: auto;
+  max-width: 58px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.org-logo-square {
+  height: 20px;
+  width: 20px;
+  max-width: 20px;
+  border-radius: 3px;
+}
+
+.date-text {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.portfolio-section {
+  scroll-margin-top: 28px;
+}
+
+/* Native <details> dropdown for experience entries */
+.role-details {
+  display: block;
+}
+
+.role-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 6px;
+  user-select: none;
+  transition: background-color 0.12s ease;
+}
+
+.role-summary:hover {
+  background: var(--color-background-muted);
+}
+
+.role-summary::-webkit-details-marker {
+  display: none;
+}
+
+.role-summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.role-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.role-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.role-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.role-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.role-details[open] .role-chevron {
+  transform: rotate(180deg);
+}
+
+.role-body {
+  padding: 8px 0 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.role-meta {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+}
+
+.live-tag {
+  font-size: 12.5px;
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.plain-link {
+  text-underline-offset: 3px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skills-row {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.skills-row strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}

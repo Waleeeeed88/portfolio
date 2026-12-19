@@ -1,51 +1,41 @@
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import './styles.css';
+import './site.css';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Theme, defineTheme} from '@astryxdesign/core/theme';
-import {ToastViewport} from '@astryxdesign/core/Toast';
-import {themes, defaultThemeSlug} from './astryx-themes.js';
+import {themes} from './astryx-themes.js';
 import {App} from './App';
 
-// Dark, Material 3 / AI Studio flavour: near-black surfaces, tonal blue primary, Google Sans Flex.
-// typography replaces the base config wholesale, so Stone's scale, code font and heading weights are restated.
-const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-const portfolioTheme = defineTheme({
-  name: 'portfolio',
-  extends: themes[defaultThemeSlug],
+const font = '"Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+const plainTheme = defineTheme({
+  name: 'plain',
+  extends: themes.neutral,
   typography: {
-    scale: {base: 15, ratio: 1.25},
-    body: {family: 'Google Sans Flex', fallbacks: `"Inter", ${sans}`},
-    heading: {family: 'Google Sans Flex', fallbacks: `"Inter", ${sans}`, weights: {3: 'medium', 4: 'medium'}},
-    code: {family: 'JetBrains Mono', fallbacks: '"SF Mono", Monaco, Consolas, monospace'},
+    scale: {base: 15, ratio: 1.18},
+    body: {family: font},
+    heading: {family: font, weights: {1: 'medium', 2: 'medium', 3: 'medium'}},
+    code: {family: font},
   },
   tokens: {
-    '--color-accent': '#A8C7FA',
-    '--color-accent-muted': '#A8C7FA1F',
-    '--color-text-accent': '#A8C7FA',
-    '--color-icon-accent': '#A8C7FA',
-    '--color-on-accent': '#062E6F',
-    '--color-background-body': '#0E0F10',
-    '--color-background-surface': '#0E0F10',
-    '--color-background-card': '#1B1C1D',
-    '--color-background-muted': '#232426',
-    '--color-background-popover': '#232426',
-    '--color-border': '#2C2E30',
-    '--color-border-emphasized': '#444746',
-    '--color-text-primary': '#E3E3E3',
-    '--color-text-secondary': '#A9ACB0',
-    '--color-icon-primary': '#E3E3E3',
-    '--color-icon-secondary': '#A9ACB0',
+    '--color-background-body': '#FBFBF9',
+    '--color-background-surface': '#FBFBF9',
+    '--color-background-card': '#FBFBF9',
+    '--color-background-muted': '#F2F1ED',
+    '--color-border': '#E2E0DA',
+    '--color-border-emphasized': '#C8C5BD',
+    '--color-text-primary': '#1A1A1A',
+    '--color-text-secondary': '#525252',
+    '--color-text-accent': '#0B4F9C',
+    '--color-accent': '#0B4F9C',
   },
 });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Theme theme={portfolioTheme} mode="dark">
-      <ToastViewport position="bottomEnd">
-        <App />
-      </ToastViewport>
+    <Theme theme={plainTheme} mode="light">
+      <App />
     </Theme>
   </StrictMode>,
 );
